@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager — PF 102 Capstone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light">
+
+  <!-- Notification Area -->
+  <div id="notifications"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <h1>Task Manager</h1>
+      <span id="taskCounter" class="counter-badge">0 tasks</span>
+    </div>
+    <div class="header-right">
+      <button id="darkModeToggle" class="icon-btn" title="Toggle Dark Mode">🌙</button>
+      <button id="exportBtn" class="icon-btn" title="Export Tasks">⬇ Export</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Add Task Form -->
+    <section class="card" id="addTaskSection">
+      <h2>Add New Task</h2>
+      <form id="taskForm">
+        <div class="form-row">
+          <input type="text" id="taskInput" placeholder="What needs to be done?" required />
+          <select id="categorySelect">
+            <option value="General">General</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+            <option value="Health">Health</option>
+          </select>
+          <select id="prioritySelect">
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Low">Low</option>
+          </select>
+          <button type="submit" id="addBtn">+ Add Task</button>
+        </div>
+      </form>
+      <div id="apiCategories" class="api-tags"></div>
+    </section>
+
+    <!-- Stats + Filters -->
+    <section class="card" id="controlsSection">
+      <div class="stats-row">
+        <div class="stat-box">
+          <span id="totalCount">0</span>
+          <label>Total</label>
+        </div>
+        <div class="stat-box done">
+          <span id="completedCount">0</span>
+          <label>Done</label>
+        </div>
+        <div class="stat-box pending">
+          <span id="pendingCount">0</span>
+          <label>Pending</label>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <input type="text" id="searchInput" placeholder="Search tasks..." />
+        <div class="filter-btns">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="Work">Work</button>
+          <button class="filter-btn" data-filter="Personal">Personal</button>
+          <button class="filter-btn" data-filter="Study">Study</button>
+          <button class="filter-btn" data-filter="Health">Health</button>
+          <button class="filter-btn" data-filter="General">General</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task List -->
+    <section class="card" id="taskListSection">
+      <div id="loadingIndicator" class="loading-bar hidden">Loading...</div>
+      <ul id="taskList"></ul>
+      <p id="emptyMsg" class="empty-msg hidden">No tasks yet. Add one above!</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
